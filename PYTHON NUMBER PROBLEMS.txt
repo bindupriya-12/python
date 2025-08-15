@@ -1,0 +1,250 @@
+1.REVERSE GIVEN STRING WITHOUT  USING BUILT IN REVERSE FUNCTION
+def reverse_string_manual(input_string):
+    """
+    Reverses a given string character by character without using built-in reverse functions or slicing.
+
+    Args:
+        input_string (str): The string to be reversed.
+
+    Returns:
+        str: The reversed string.
+    """
+    reversed_str = ""
+    length = len(input_string)
+    for i in range(length - 1, -1, -1):
+        reversed_str += input_string[i]
+    return reversed_str
+
+# Example usage:
+my_string = "Hello, World!"
+reversed_result = reverse_string_manual(my_string)
+print(f"Original string: {my_string}")
+print(f"Reversed string: {reversed_result}")
+
+another_string = "Python"
+reversed_another = reverse_string_manual(another_string)
+print(f"Original string: {another_string}")
+print(f"Reversed string: {reversed_another}")
+
+
+2. CHECK GIVEN STRING IS PALINDROME OR NOT 
+
+
+
+  # Program to check if a string is palindrome or not
+
+my_str = 'aIbohPhoBiA'
+
+# make it suitable for caseless comparison
+my_str = my_str.casefold()
+
+# reverse the string
+rev_str = reversed(my_str)
+
+# check if the string is equal to its reverse
+if list(my_str) == list(rev_str):
+   print("The string is a palindrome.")
+else:
+   print("The string is not a palindrome.")
+
+3.COUNT THE NUMBER OF VOWELS AND CONSONANTS IN A STRING
+
+      # Program to count the number of each vowels
+
+# string of vowels
+vowels = 'aeiou'
+
+ip_str = 'Hello, have you tried our tutorial section yet?'
+
+# make it suitable for caseless comparisions
+ip_str = ip_str.casefold()
+
+# make a dictionary with each vowel a key and value 0
+count = {}.fromkeys(vowels,0)
+
+# count the vowels
+for char in ip_str:
+   if char in count:
+       count[char] += 1
+
+print(count)
+
+     
+
+
+
+4.REMOVE ALL SPACES OF EACH CHARACTER IN A STRING
+      
+
+       def remove_all_spaces(input_string):
+  """
+  Removes all spaces from a given string.
+
+  Args:
+    input_string: The string from which to remove spaces.
+
+  Returns:
+    A new string with all spaces removed.
+  """
+  return input_string.replace(" ", "")
+
+# Example usage:
+my_string = "  Hello   World  Python  "
+string_without_spaces = remove_all_spaces(my_string)
+print(f"Original string: '{my_string}'")
+print(f"String without spaces: '{string_without_spaces}'")
+
+another_string = "This is a test string."
+print(f"Original string: '{another_string}'")
+print(f"String without spaces: '{remove_all_spaces(another_string)}'")
+
+ 5.COUNT THE FREQUENCY ODF EACH CHARACTER IN ASTRING
+         
+      from collections import Counter
+
+def count_char_frequency_counter(input_string):
+    return Counter(input_string)
+
+# Example usage:
+my_string = "programming"
+frequency = count_char_frequency_counter(my_string)
+print(frequency)
+
+6.CHECK IF A NUMBER IS PRIME OR NOT
+
+     import math
+
+def is_prime(number):
+    """
+    Checks if a given number is a prime number.
+
+    Args:
+        number (int): The integer to be checked for primality.
+
+    Returns:
+        bool: True if the number is prime, False otherwise.
+    """
+    if number <= 1:
+        return False  # Numbers less than or equal to 1 are not prime
+
+    # Check for divisibility from 2 up to the square root of the number
+    # We only need to check up to the square root because if a number 'n'
+    # has a divisor 'd' greater than sqrt(n), then it must also have
+    # a divisor 'n/d' which is less than sqrt(n).
+    for i in range(2, int(math.sqrt(number)) + 1):
+        if number % i == 0:
+            return False  # Found a divisor, so it's not prime
+
+    return True  # No divisors found, so it's prime
+
+# Example usage:
+num = int(input("Enter a number to check: "))
+
+if is_prime(num):
+    print(f"{num} is a prime number.")
+else:
+    print(f"{num} is not a prime number.")
+
+   7. FIND THE FACTORIAL OF A NUMBER
+       
+
+      def factorial_iterative(n):
+    if n < 0:
+        return "Factorial is not defined for negative numbers."
+    elif n == 0 or n == 1:
+        return 1
+    else:
+        factorial = 1
+        for i in range(1, n + 1):
+            factorial *= i
+        return factorial
+
+# Example usage:
+num = 5
+print(f"The factorial of {num} is: {factorial_iterative(num)}")
+
+     8.PRINT THE FIBONACCI SERIES UPTO N TERM
+
+
+         def print_fibonacci_series(n_terms):
+    """
+    Prints the Fibonacci series up to n_terms.
+
+    Args:
+        n_terms (int): The number of terms to print in the Fibonacci series.
+    """
+    if n_terms <= 0:
+        print("Please enter a positive integer for the number of terms.")
+    elif n_terms == 1:
+        print("Fibonacci series up to 1 term: 0")
+    else:
+        a, b = 0, 1
+        print(f"Fibonacci series up to {n_terms} terms:")
+        print(a, end=", ")
+        print(b, end="")
+
+        for _ in range(2, n_terms):
+            next_term = a + b
+            print(f", {next_term}", end="")
+            a = b
+            b = next_term
+        print() # Newline for cleaner output
+
+# Example usage:
+num_terms = int(input("Enter the number of terms for the Fibonacci series: "))
+print_fibonacci_series(num_terms)
+
+    9.FINF THE SUM OF THE DIGITS OF A GIVEN NUMBER   
+
+         def sum_digits_loop(number):
+    total_sum = 0
+    # Handle negative numbers by taking the absolute value
+    number = abs(number) 
+    while number > 0:
+        digit = number % 10  # Get the last digit
+        total_sum += digit
+        number //= 10  # Remove the last digit
+    return total_sum
+
+# Example usage:
+num = 12345
+print(f"The sum of digits of {num} is: {sum_digits_loop(num)}") 
+
+
+  10.REVERSE THE DIGITS OD A GIVEN NUMBER
+
+      def reverse_number(n):
+    """
+    Reverses the digits of a given integer.
+
+    Args:
+        n: The integer to be reversed.
+
+    Returns:
+        The integer with its digits reversed.
+    """
+    reversed_num = 0
+    # Handle negative numbers by reversing the absolute value and then re-applying the sign
+    is_negative = False
+    if n < 0:
+        is_negative = True
+        n = abs(n)
+
+    while n > 0:
+        digit = n % 10  # Get the last digit
+        reversed_num = reversed_num * 10 + digit  # Add the digit to the reversed number
+        n //= 10  # Remove the last digit from the original number
+
+    if is_negative:
+        return -reversed_num
+         
+
+
+        
+   
+
+
+
+ 
+
+       
